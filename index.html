@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ejemplo</title>
+    <style>
+      *{
+        margin:0; padding: 0;
+      }
+      div#minecraft{
+        width: 800px;
+        margin: 0 auto;
+        background: pink;
+      }
+
+      div#minecraft > div{
+        border: 1px solid black;
+        width: calc(46% - 2px);
+        padding: 1%;
+        margin: 1%;
+        float: left;
+      }
+
+      div#minecraft > div.Fotografiar{
+        border: 1px solid black;
+        width: calc(96% - 2px);
+        padding: 1%;
+        margin: 1%;
+      }
+
+      div#minecraft > div.fin{
+        width: 100%;
+        clear: both;
+        background:purple;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="minecraft"></div>
+    <script>
+      const trabajos = [
+        {
+          title: "Una Vida Aesthetic",
+          category: "Fotografiar",
+          photo: "https://picsum.photos/id/459/750/300",
+          description: "Este trabajo tan lindo lo hice en tal momento para tal curso"
+        },
+        {
+          title: "El Bosque Encantado",
+          category: "Exploraciones Urbanas",
+          photo: "https://picsum.photos/id/340/350/300",
+          description: "Este trabajo tan lindo lo hice en tal momento para tal curso"
+        },
+        {
+          title: "Naturaleza del Metrotren",
+          category: "Volviendo a mi casa",
+          photo: "https://picsum.photos/id/233/350/300",
+          description: "Este trabajo tan lindo lo hice en tal momento para tal curso"
+        }
+      ];
+
+      const parrafos = document.querySelector("#minecraft");
+      trabajos.forEach((v) => {
+        parrafos.innerHTML += `
+          <div class="${v.category}">
+              <h1>${v.title}</h1>
+              <h2>${v.category}</h2>
+              <img src="${v.photo}" />
+              <p>${v.description}</p>
+          </div>`;
+      });
+    </script>
+  </body>
+</html>
